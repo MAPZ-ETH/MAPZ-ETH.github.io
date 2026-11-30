@@ -424,94 +424,6 @@ excerpt: "Join us for networking, learning, and celebrating our community togeth
   }
 }
 
-/* ---- Past Events ---- */
-.ev-past-section {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  margin: 2rem 0;
-}
-
-.ev-year-block {
-  position: relative;
-}
-
-.ev-year-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, #6d0d10, #9f1319);
-  color: #fff;
-  padding: 0.4rem 1.5rem;
-  border-radius: 50px;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 1.25rem;
-}
-
-.ev-past-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.25rem;
-}
-
-.ev-past-card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.5rem;
-  border-top: 3px solid transparent;
-  border: 1px solid rgba(150, 28, 32, 0.12);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-
-  &:hover {
-    box-shadow: 0 6px 24px rgba(150, 28, 32, 0.12);
-    transform: translateY(-2px);
-    border-top-color: #caa64f;
-  }
-
-  .ev-past-icon {
-    font-size: 2.2rem;
-    margin-bottom: 0.75rem;
-    line-height: 1;
-    font-weight: 300;
-
-    &.mapz-icon-gold { color: #a47b30; }
-    &.mapz-icon-red { color: #9f1319; }
-  }
-
-  h4 {
-    font-size: 1.05rem;
-    color: #2a2825;
-    margin: 0 0 0.35rem 0;
-    padding: 0;
-    font-weight: 700;
-  }
-
-  .ev-past-date {
-    font-size: 0.8rem;
-    color: #caa64f;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .ev-past-location {
-    display: block;
-    font-size: 0.8rem;
-    color: #888;
-    margin-top: 0.2rem;
-    i { margin-right: 0.25rem; color: #9f1319; }
-  }
-
-  p {
-    font-size: 0.9rem;
-    color: #666;
-    line-height: 1.6;
-    margin: 0.5rem 0 0 0;
-    padding: 0;
-  }
-}
-
 /* ---- Stats Bar ---- */
 .ev-stats-bar {
   display: grid;
@@ -709,10 +621,6 @@ excerpt: "Join us for networking, learning, and celebrating our community togeth
 
   .ev-card-day {
     font-size: 1.8rem;
-  }
-
-  .ev-past-grid {
-    grid-template-columns: 1fr;
   }
 
   .ev-cta-banner {

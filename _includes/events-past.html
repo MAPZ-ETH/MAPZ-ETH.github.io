@@ -1,28 +1,162 @@
-<!-- Past Events — reads from _data/events.yml -->
-<div class="ev-past-section">
-    {% assign past_events = site.data.events.past %}
-    {% assign years = past_events | map: "year" | uniq | sort | reverse %}
-    {% for yr in years %}
-    <div class="ev-year-block">
-        <div class="ev-year-badge">{{ yr }}</div>
-        <div class="ev-past-grid">
-            {% for event in past_events %}
-            {% if event.year == yr %}
-            <div class="ev-past-card">
-                <div
-                    class="ev-past-icon {%- if event.icon contains 'globe' %} mapz-icon-red{%- else %} mapz-icon-gold{%- endif %}">
-                    <i class="{{ event.icon }}"></i>
-                </div>
-                <h4>{{ event.title }}</h4>
-                <span class="ev-past-date">{{ event.date_label }}</span>
-                {% if event.location %}
-                <span class="ev-past-location"><i class="fas fa-map-marker-alt"></i> {{ event.location }}</span>
-                {% endif %}
-                <p>{{ event.description }}</p>
-            </div>
-            {% endif %}
-            {% endfor %}
-        </div>
+<!-- Past Events — reads from _data/events.yml (title, icon, date_label, date, year, location, description, image, instagram) -->
+{% assign past_events = site.data.events.past %}
+{% assign years = past_events | map: "year" | uniq | sort | reverse %}
+<div class="evp">
+  {% for yr in years %}
+  <section class="evp-year" aria-label="{{ yr }}">
+    <div class="evp-year-badge">{{ yr }}</div>
+    <div class="evp-grid">
+      {% for event in past_events %}{% if event.year == yr %}
+      <button type="button" class="evp-card" data-evp="{{ forloop.index0 }}" aria-haspopup="dialog">
+        <span class="evp-cover{% unless event.image %} evp-cover--plain{% endunless %}">
+          {% if event.image %}
+          <img src="{{ event.image | relative_url }}" alt="{{ event.title }}" loading="lazy" decoding="async">
+          {% else %}
+          <i class="{{ event.icon }}" aria-hidden="true"></i>
+          {% endif %}
+          <span class="evp-date">{{ event.date_label }}</span>
+          {% if event.instagram %}<span class="evp-ig" title="Photos on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></span>{% endif %}
+        </span>
+        <span class="evp-body">
+          <span class="evp-title">{{ event.title }}</span>
+          {% if event.location %}<span class="evp-loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ event.location }}</span>{% endif %}
+          <span class="evp-more">{% if event.instagram %}See photos{% else %}Read more{% endif %} <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </span>
+      </button>
+      {% endif %}{% endfor %}
     </div>
-    {% endfor %}
+  </section>
+  {% endfor %}
 </div>
+
+<dialog class="evp-modal" id="evp-modal" aria-labelledby="evp-m-title">
+  <button type="button" class="evp-close" id="evp-close" aria-label="Close">&times;</button>
+  <div class="evp-m-grid">
+    <div class="evp-m-media" id="evp-m-media"></div>
+    <div class="evp-m-info">
+      <span class="evp-m-date" id="evp-m-date"></span>
+      <h3 class="evp-m-title" id="evp-m-title"></h3>
+      <span class="evp-m-loc" id="evp-m-loc"></span>
+      <p class="evp-m-desc" id="evp-m-desc"></p>
+      <a class="evp-m-ig" id="evp-m-ig" href="#" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> View on Instagram</a>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="evp-data">{{ past_events | jsonify }}</script>
+
+<style>
+.evp { display: flex; flex-direction: column; gap: 2.5rem; margin: 2rem 0; }
+.evp-year-badge { display: inline-block; background: linear-gradient(135deg, #6d0d10, #9f1319); color: #fff; padding: .4rem 1.5rem; border-radius: 50px; font-size: 1rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 1.25rem; }
+.evp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem; }
+
+.evp-card { display: flex; flex-direction: column; padding: 0; margin: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: #fff; border: 1px solid rgba(150,28,32,.12); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06); transition: box-shadow .2s ease, transform .2s ease; }
+.evp-card:hover, .evp-card:focus-visible { box-shadow: 0 10px 28px rgba(150,28,32,.16); transform: translateY(-3px); outline: none; }
+.evp-card:focus-visible { box-shadow: 0 0 0 3px #caa64f, 0 10px 28px rgba(150,28,32,.16); }
+
+.evp-cover { position: relative; display: block; aspect-ratio: 4 / 5; background: #f1efe7; overflow: hidden; }
+.evp-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.evp-card:hover .evp-cover img { transform: scale(1.04); }
+.evp-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.35), transparent 40%); pointer-events: none; }
+.evp-cover--plain { display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 20%, #b51a21, #6d0d10 70%); }
+.evp-cover--plain i { font-size: 4rem; color: rgba(255,255,255,.9); }
+.evp-date { position: absolute; left: .75rem; bottom: .75rem; z-index: 1; background: #fff; color: #9f1319; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .65rem; border-radius: 50px; }
+.evp-ig { position: absolute; right: .75rem; top: .75rem; z-index: 1; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.92); color: #c13584; font-size: 1.05rem; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+
+.evp-body { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem 1.15rem; flex: 1; }
+.evp-title { font-size: 1.02rem; font-weight: 700; color: #2a2825; line-height: 1.3; }
+.evp-loc { font-size: .8rem; color: #888; }
+.evp-loc i { color: #9f1319; margin-right: .2rem; }
+.evp-more { margin-top: auto; padding-top: .5rem; font-size: .82rem; font-weight: 700; color: #9f1319; }
+.evp-more i { font-size: .75rem; transition: transform .2s ease; }
+.evp-card:hover .evp-more i { transform: translateX(3px); }
+
+/* Popup */
+.evp-modal { position: fixed; border: 0; padding: 0; border-radius: 18px; width: min(980px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px);
+  overflow: auto; background: #fff; color: #2a2825; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.evp-modal::backdrop { background: rgba(20,12,10,.7); backdrop-filter: blur(3px); }
+.evp-close { position: absolute; top: .75rem; right: .75rem; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; padding: 0;
+  background: rgba(255,255,255,.92); color: #2a2825; font-size: 1.6rem; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.evp-close:hover { background: #fff; }
+.evp-m-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; align-items: start; }
+.evp-m-media { background: #f1efe7; min-height: 320px; display: flex; justify-content: center; padding: 1rem; }
+.evp-m-media img { width: 100%; max-height: 80dvh; object-fit: contain; border-radius: 10px; }
+.evp-m-media .instagram-media { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 480px !important; }
+.evp-m-info { padding: 2.25rem 2rem 2rem; display: flex; flex-direction: column; gap: .6rem; }
+.evp-m-date { font-size: .8rem; color: #caa64f; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.evp-m-title { font-size: 1.5rem; font-weight: 800; margin: 0; padding: 0; line-height: 1.25; color: #2a2825; }
+.evp-m-loc { font-size: .9rem; color: #888; }
+.evp-m-loc i { color: #9f1319; margin-right: .25rem; }
+.evp-m-desc { font-size: .98rem; color: #555; line-height: 1.7; margin: .4rem 0 .6rem; padding: 0; }
+.evp-m-ig { align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.4rem; border-radius: 10px; font-weight: 700; font-size: .95rem;
+  color: #fff !important; text-decoration: none !important; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); box-shadow: 0 4px 14px rgba(220,39,67,.25); }
+.evp-m-ig:hover { transform: translateY(-1px); }
+html.evp-lock, html.evp-lock body { overflow: hidden; }
+
+@media (max-width: 760px) {
+  .evp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .evp-body { padding: .75rem .8rem .9rem; }
+  .evp-title { font-size: .92rem; }
+  .evp-m-grid { grid-template-columns: 1fr; }
+  .evp-m-info { padding: 1.25rem 1.25rem 1.5rem; }
+  .evp-m-title { font-size: 1.25rem; }
+  .evp-m-media { padding: .5rem; min-height: 0; }
+  .evp-m-media img { max-height: 55dvh; }
+}
+@media (max-width: 380px) { .evp-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+(function () {
+  var data = [];
+  try { data = JSON.parse(document.getElementById('evp-data').textContent); } catch (e) {}
+  var modal = document.getElementById('evp-modal');
+  if (!modal) return;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function igPermalink(u) { var m = /instagram\.com\/(p|reel)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m ? 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/' : null; }
+
+  // Instagram's own embed: all photos of the post, swipeable. Loaded only when someone opens a popup.
+  function loadInstagram(cb) {
+    if (window.instgrm) return cb();
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js';
+    s.onload = cb; document.body.appendChild(s);
+  }
+
+  function open(i) {
+    var ev = data[i]; if (!ev) return;
+    $('evp-m-date').textContent = ev.date || ev.date_label || '';
+    $('evp-m-title').textContent = ev.title || '';
+    $('evp-m-loc').innerHTML = ev.location ? '<i class="fas fa-map-marker-alt" aria-hidden="true"></i> ' + esc(ev.location) : '';
+    $('evp-m-desc').textContent = ev.description || '';
+    var link = igPermalink(ev.instagram), media = $('evp-m-media');
+    $('evp-m-ig').hidden = !link; if (link) $('evp-m-ig').href = link;
+    media.innerHTML = ev.image ? '<img src="' + esc(ev.image) + '" alt="' + esc(ev.title) + '">' : '';
+    media.hidden = !ev.image && !link;
+    if (link) {
+      loadInstagram(function () {
+        if (!modal.open || $('evp-m-title').textContent !== (ev.title || '')) return;
+        media.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + link + '?utm_source=ig_embed" data-instgrm-version="14"><a href="' + link + '" target="_blank" rel="noopener">View on Instagram</a></blockquote>';
+        if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+      });
+    }
+    document.documentElement.classList.add('evp-lock');
+    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+  }
+  function close() {
+    document.documentElement.classList.remove('evp-lock');
+    if (typeof modal.close === 'function' && modal.open) modal.close(); else modal.removeAttribute('open');
+    $('evp-m-media').innerHTML = '';
+  }
+
+  document.querySelectorAll('.evp-card').forEach(function (c) {
+    c.addEventListener('click', function () { open(Number(c.getAttribute('data-evp'))); });
+  });
+  $('evp-close').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });   // click outside the box
+  modal.addEventListener('close', function () { document.documentElement.classList.remove('evp-lock'); $('evp-m-media').innerHTML = ''; });
+})();
+</script>

@@ -1,12 +1,44 @@
 upcoming:
 past:
-  - title: LSVZ × MAPZ Padel Tournament
+  - title: LSVZ × MAPZ Padel Tournament VOL.2
+    date: 14 November 2026
+    image: /assets/images/events/mapz-padel-vol2.jpg
+    instagram: https://www.instagram.com/reel/DfxGfHMITj-/
+    icon: fas fa-table-tennis
+    date_label: November 2026
+    year: 2026
+    location: Unipadel Zurich
+    description: "Back for a second edition with our friends from LSVZ: a new afternoon of padel, duos and great vibes at Unipadel Zurich on 14 November."
+  - title: Uetliberg Hike
+    date: 4 October 2026
+    image: /assets/images/events/mapz-uetliberg-hike.jpg
+    instagram: https://www.instagram.com/p/DebFvZOCJg5/
+    icon: fas fa-hiking
+    date_label: October 2026
+    year: 2026
+    location: Uetliberg, Zurich
+    description: "A beginner-friendly Sunday hike up Uetliberg, the top of Zurich: new faces, the last sunbeams of the season and the whole city at our feet."
+  - title: Welcome Drinks by the Lake
+    date: 15 September 2026
+    image: /assets/images/events/mapz-lake-drinks.jpg
+    instagram: https://www.instagram.com/p/DdPj_owI6wx/
+    icon: fas fa-glass-cheers
+    date_label: September 2026
+    year: 2026
+    location: Blatterwiese, Zurich
+    description: "New in Zürich? We welcomed newcomers by the lake, next to the China Garden, for drinks, snacks and good vibes to start the semester."
+  - title: LSVZ × MAPZ Padel Tournament VOL.1
+    date: 25 April 2026
+    image: /assets/images/events/mapz-padel-vol1.jpg
+    instagram: https://www.instagram.com/p/DXsHyJWDmy8/
     icon: fas fa-table-tennis
     date_label: April 2026
     year: 2026
     location: Unipadel Zurich
     description: "An afternoon of padel, competition, and great vibes at Unipadel Zurich. 32 teams competed across 4 courts for the ultimate prize!"
   - title: MAPZ Morning Run & Brunch
+    date: 29 March 2026
+    image: /assets/images/events/morning-run-brunch.jpg
     icon: fas fa-running
     date_label: March 2026
     year: 2026
@@ -20,6 +52,9 @@ past:
     description: Official General Assembly of ACOMS, featuring the formal signature
       of our partnership and discussions on future collaborations.
   - title: MAPZ Launch Event
+    date: 6 November 2025
+    image: /assets/images/events/mapz-launch.jpg
+    instagram: https://www.instagram.com/p/DQuHbwciA1P/
     icon: fas fa-globe
     date_label: November 2025
     year: 2025
@@ -28,6 +63,8 @@ past:
       came together on the 50th anniversary of the Green March to launch the
       Moroccan Association of Polytechnicians in Zurich."
   - title: Annual Ramadan Ftour with ACOMS & BCP
+    date: 6 March 2026
+    image: /assets/images/img_9275.jpg
     icon: far fa-user
     date_label: March 2026
     year: 2026

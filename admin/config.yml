@@ -107,11 +107,14 @@ collections:
             widget: list
             fields:
               - { name: title, label: "Event Title", widget: string }
-              - { name: icon, label: "Icon (emoji)", widget: string }
-              - { name: date_label, label: "Date Label (e.g. November 2025)", widget: string }
+              - { name: icon, label: "Icon (Font Awesome class, e.g. fas fa-hiking) — shown when there is no cover photo", widget: string }
+              - { name: date_label, label: "Date on the card (e.g. November 2025)", widget: string }
+              - { name: date, label: "Full date in the popup (e.g. 14 November 2026)", widget: string, required: false }
               - { name: year, label: "Year (number)", widget: number, value_type: int }
               - { name: location, label: "Location", widget: string, required: false }
               - { name: description, label: "Description", widget: text }
+              - { name: image, label: "Cover photo (portrait 4:5 looks best)", widget: image, required: false, media_folder: "/assets/images/events", public_folder: "/assets/images/events" }
+              - { name: instagram, label: "Instagram post link (https://www.instagram.com/p/… or /reel/…) — shows all its photos in the popup", widget: string, required: false, pattern: ["^https://(www\\.)?instagram\\.com/(p|reel)/[A-Za-z0-9_-]+/?.*$", "Paste the link of an Instagram post or reel"] }
 
       - name: "highlights"
         label: "Event Highlights (Carousel)"
@@ -129,7 +132,7 @@ collections:
       - name: "padel_tournament"
         label: "Padel Tournament Scores"
         file: "_data/padel_tournament.yml"
-        description: "Backup only — during the tournament use mapz.ch/score-entry/ (it merges edits from several admins safely). Editing here at the same time can overwrite scores."
+        description: "Tournament over: the padel page and mapz.ch/score-entry/ are switched off (see padel-tournament.md). During a tournament, use score-entry — editing here at the same time can overwrite scores."
         fields:
           - name: groups
             label: "Groups"
